@@ -1,13 +1,17 @@
-# Bull & Bun • Craft Burgers & Street Food
+# Bull & Bun — Cardápio Digital Interativo com Sacola
 
-Modelo demonstrativo de cardápio digital e sistema de pedidos diretos para WhatsApp desenvolvido para hamburguerias artesanais, lanchonetes e dark kitchens.
+Cardápio digital responsivo para hamburgueria e delivery, focado em eliminar PDFs estáticos e taxas de marketplaces por meio de uma sacola de pedidos em JavaScript puro conectada ao WhatsApp.
 
-## Recursos
-- **Cardápio Digital Responsivo**: Apresentação editorial moderna com fotos de alta qualidade e foco em conversão.
-- **Sacola Inteligente (Drawer Modal)**: Ajuste em tempo real de quantidades, remoção de itens e cálculo de subtotais.
-- **Triagem de Delivery vs. Balcão**: Coleta automática de endereço de entrega ou opção de retirada.
-- **Formas de Pagamento Flexíveis**: Seleção rápida de PIX, Cartão ou Dinheiro com cálculo de troco.
-- **Comanda Formatada no WhatsApp**: Pedido pronto enviado direto para a cozinha e equipe de atendimento.
+🔗 **Acesse ao vivo:** [demo-hamburgueria-eight.vercel.app](https://demo-hamburgueria-eight.vercel.app)
+
+## ✨ Funcionalidades Principais
+- **Filtros por Categoria:** Navegação rápida entre hambúrgueres, acompanhamentos e bebidas.
+- **Sacola & Cálculo em Tempo Real:** Controle de quantidade, escolha entre Delivery ou Retirada, forma de pagamento (Pix, Cartão, Dinheiro com troco) e checkout pronto no WhatsApp.
+
+## 🛠️ Tecnologias Utilizadas
+- HTML5, CSS3 & Tailwind CSS
+- JavaScript (ES6+)
+- Design Responsivo Mobile-First
 
 ---
-Desenvolvido por **Oppikofer • Studio Web**.
+Desenvolvido por **Wallace Oppikofer** • [Portfólio](https://oppikoferstudioweb.vercel.app)
