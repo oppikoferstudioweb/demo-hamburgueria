@@ -3,794 +3,958 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bull & Bun | Craft Burgers & Street Food</title>
-    <meta name="description" content="Hamburgueria artesanal com smash burgers, blends selecionados, batatas rústicas e sacola inteligente com pedido direto para o WhatsApp.">
-    <meta name="theme-color" content="#1c1917">
+    <title>Bull &amp; Bun | Craft Burgers &amp; Smash Artesanal</title>
+    <meta name="description" content="Hamburgueria artesanal com smash burgers, blends Angus 180g, batatas na chapa e sacola inteligente com pedido direto para o WhatsApp.">
+    <meta name="theme-color" content="#0E1013">
 
     <!-- Open Graph / Compartilhamento -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Bull &amp; Bun | Craft Burgers &amp; Street Food">
-    <meta property="og:description" content="Cardápio artesanal interativo: escolha seu burger, personalize adicionais e envie seu pedido pronto no WhatsApp.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bull &amp; Bun | Craft Burgers &amp; Street Food">
-    <meta name="twitter:description" content="Cardápio artesanal interativo: escolha seu burger, personalize adicionais e envie seu pedido pronto no WhatsApp.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:title" content="Bull &amp; Bun | Craft Burgers &amp; Smash Artesanal">
+    <meta property="og:description" content="Cardápio artesanal interativo: escolha seu burger, personalize a quantidade e envie seu pedido pronto no WhatsApp.">
+    <meta property="og:image" content="Assets/imagens/burger-hero.webp">
 
     <!-- Favicon B&B -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1917'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23d97706' stroke-opacity='0.75' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23fbf9f5' font-family='Georgia, serif' font-size='21' font-weight='bold'%3EB%26B%3C/text%3E%3C/svg%3E">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            base: '#fbf9f5',       /* Creme suave / Papel Kraft */
-                            surface: '#f3eee5',    /* Bege de suporte */
-                            dark: '#1c1917',       /* Preto carvão elegante */
-                            terracota: '#c2410c',  /* Laranja terracota */
-                            mustard: '#d97706',    /* Mostarda Dijon */
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1013'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23DC2626' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='20' font-weight='800'%3EB%26B%3C/text%3E%3C/svg%3E">
+
+    <!-- Preload Hero -->
+    <link rel="preload" as="image" href="Assets/imagens/burger-hero.webp">
+
+    <!-- Google Fonts: Outfit (Geométrica Bold) + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons (não bloqueante) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
     <style>
-        ::-webkit-scrollbar {
-            width: 8px;
+        html { scroll-behavior: smooth; }
+        body { background-color: #0E1013; color: #F4F4F5; }
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #0E1013; }
+        ::-webkit-scrollbar-thumb { background: #272A34; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+
+        .ember-backdrop {
+            background-color: #0E1013;
+            background-image:
+                radial-gradient(circle at 78% 36%, rgba(220, 38, 38, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 18% 82%, rgba(234, 88, 12, 0.12) 0%, transparent 38%),
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: auto, auto, 24px 24px;
         }
-        ::-webkit-scrollbar-track {
-            background: #f3eee5;
+        .touch-action { -webkit-tap-highlight-color: transparent; }
+
+        @keyframes emberDrift {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.55; }
+            50% { transform: translateY(-10px) scale(1.06); opacity: 0.9; }
         }
-        ::-webkit-scrollbar-thumb {
-            background: #d6cebf;
-            border-radius: 4px;
+        @keyframes sparkFloat {
+            0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            25% { opacity: 0.85; }
+            100% { transform: translateY(-48px) translateX(10px); opacity: 0; }
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #c2410c;
+        .ember-orb { animation: emberDrift 5.5s ease-in-out infinite; }
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: #F97316;
+            box-shadow: 0 0 8px #EF4444;
+            pointer-events: none;
+            animation: sparkFloat 4s linear infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .reveal-burger {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-burger.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-burger-float { animation: none; }
+            .reveal-burger { opacity: 1; transform: none; transition: none; }
+        }
+        .hero-burger-mask {
+            -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 45%, #000 36%, rgba(0, 0, 0, 0.5) 64%, transparent 95%);
+            mask-image: radial-gradient(ellipse 72% 72% at 50% 45%, #000 36%, rgba(0, 0, 0, 0.5) 64%, transparent 95%);
+        }
+        .hero-bottom-seamless {
+            background: linear-gradient(180deg, rgba(14, 16, 19, 0) 58%, #0E1013 100%);
         }
     </style>
+
+    <!-- Tailwind CSS Pré-compilado -->
+    <link rel="stylesheet" href="Assets/css/tailwind.min.css">
 </head>
-<body class="bg-brand-base text-brand-dark font-sans antialiased selection:bg-brand-mustard selection:text-white pb-32">
+<body class="bg-coal text-zinc-100 font-sans antialiased selection:bg-ember selection:text-white pb-24 overflow-x-hidden">
 
-    <!-- NAVBAR FLUTUANTE EM CÁPSULA (FLOATING PILL) -->
-    <header class="fixed top-4 left-0 w-full z-40 px-4">
-        <nav class="max-w-4xl mx-auto bg-white/90 backdrop-blur-md border border-stone-200/80 px-6 py-3.5 rounded-full shadow-lg shadow-stone-900/5 flex items-center justify-between">
-            <!-- LOGO EDITORIAL -->
-            <a href="#" class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-full bg-brand-terracota text-white flex items-center justify-center font-black text-sm">
-                    B
-                </span>
-                <span class="text-lg font-black tracking-tight text-stone-900 uppercase">
-                    Bull <span class="text-brand-terracota">&</span> Bun
-                </span>
-            </a>
+    <!-- 1. NAVBAR ASSIMÉTRICA STREET-FOOD (EMBLEMA QUADRADO + LINKS À ESQUERDA + SACOLA À DIREITA) -->
+    <header class="sticky top-0 z-40 bg-coal/65 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-8">
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <span class="w-10 h-10 rounded-lg bg-ember text-white flex items-center justify-center font-display font-black text-sm tracking-tighter shadow-md shadow-red-900/30 group-hover:bg-red-700 transition">
+                        B&amp;B
+                    </span>
+                    <div>
+                        <span class="font-display font-extrabold text-base tracking-wide uppercase block leading-none">Bull <span class="text-ember">&amp;</span> Bun</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 block mt-1">Craft Burgers</span>
+                    </div>
+                </a>
 
-            <!-- NAVEGAÇÃO -->
-            <div class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-wider font-bold text-stone-600">
-                <a href="#cardapio" class="hover:text-brand-terracota transition">Cardápio</a>
-                <a href="#origem" class="hover:text-brand-terracota transition">Sobre Nós</a>
-                <a href="#retirada" class="hover:text-brand-terracota transition">Local</a>
+                <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <a href="#cardapio" class="hover:text-white transition">Cardápio</a>
+                    <a href="#chapa" class="hover:text-white transition">Na Chapa</a>
+                    <a href="#local" class="hover:text-white transition">Onde Estamos</a>
+                </nav>
             </div>
 
-            <!-- BOTÃO DIRETO -->
-            <a href="#cardapio" class="bg-stone-900 hover:bg-brand-terracota text-white font-bold px-4 py-2 rounded-full text-xs transition duration-200">
-                Pedir Agora
-            </a>
-        </nav>
+            <div class="flex items-center gap-4 sm:gap-5">
+                <span class="hidden lg:inline-flex items-center gap-2 text-xs text-zinc-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-fresh"></span>
+                    Ter–Dom · 18h às 23h30
+                </span>
+
+                <button type="button" onclick="abrirModalSacola()" class="touch-action flex items-center gap-3 px-4 py-2 rounded-lg bg-coal-card hover:bg-white/10 border border-white/10 transition cursor-pointer">
+                    <i class="fa-solid fa-bag-shopping text-sm text-ember"></i>
+                    <div class="text-left leading-tight">
+                        <span id="navTotal" class="font-display font-bold text-xs text-white block">R$ 0,00</span>
+                        <span id="navQtd" class="text-[10px] text-zinc-400 block">0 itens</span>
+                    </div>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- HERO SECTION DIVIDIDA (2 COLUNAS) -->
-    <section class="pt-32 pb-16 px-4 max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <!-- Coluna de Texto (Esquerda) -->
-            <div class="lg:col-span-7 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-surface rounded-full text-xs font-bold text-stone-700 mb-6 border border-stone-200">
-                    <span class="w-2 h-2 rounded-full bg-brand-terracota"></span>
-                    Hambúrguer de Rua Artesanal & Local
-                </div>
+    <!-- 2. HERO STREET-FOOD COM FUSÃO ORGÂNICA SEM LINHA DE CORTE -->
+    <section class="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex flex-col md:flex-row md:items-center overflow-hidden ember-backdrop">
+        <!-- Burger posicionado à direita em proporção inteira com fusão radial nas 4 bordas -->
+        <div class="relative w-full h-[300px] sm:h-[380px] md:h-full md:w-[56%] md:absolute md:right-0 md:top-0 md:bottom-0 pointer-events-none">
+            <div class="relative w-full h-full hero-burger-mask">
+                <img id="heroBgA" src="Assets/imagens/burger-hero.webp" alt="Hambúrguer artesanal Bull & Bun na brasa" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100">
+                <img id="heroBgB" src="Assets/imagens/burger-black.webp" alt="Burger artesanal pão negro Bull & Bun" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0">
+            </div>
+        </div>
 
-                <h1 class="text-4xl sm:text-6xl font-black text-stone-900 leading-[1.1] mb-6 tracking-tight">
-                    Carne no ponto, <br>
-                    pão tostado e <span class="text-brand-terracota underline decoration-brand-mustard decoration-wavy decoration-2">queijo derretido.</span>
+        <!-- Fusão contínua para o fundo #0E1013 embaixo (sem linha dura) -->
+        <div class="absolute inset-0 hero-bottom-seamless pointer-events-none"></div>
+
+        <!-- Faíscas sutis de brasa -->
+        <span class="spark hidden sm:block" style="left: 58%; bottom: 22%; animation-delay: 0s;"></span>
+        <span class="spark hidden sm:block" style="left: 76%; bottom: 30%; animation-delay: 1.5s; width:3px; height:3px;"></span>
+        <span class="spark hidden sm:block" style="left: 88%; bottom: 18%; animation-delay: 2.4s;"></span>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pb-12 pt-4 sm:py-16 lg:py-20 w-full">
+            <div class="max-w-xl text-left border-l-2 border-ember pl-4 sm:pl-6">
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-red-400 mb-3">
+                    Chapa de Ferro • Blend Angus 180g
+                </p>
+
+                <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-[4.2rem] text-white leading-[0.96] tracking-tight mb-4">
+                    Carne na brasa.<br>
+                    Crosta perfeita.<br>
+                    <span class="text-ember">Sabor sem atalhos.</span>
                 </h1>
 
-                <p class="text-stone-600 text-base sm:text-lg mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                    Sem gourmetização desnecessária. Selecionamos cortes frescos de Angus, prensamos com crosta ultra crocante e montamos no brioche dourado na manteiga.
+                <p class="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-md mb-7">
+                    Blends frescos moídos diariamente, queijo derretido na hora e brioche selado na manteiga — feito para chegar quente na sua mesa ou na sua casa.
                 </p>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="#cardapio" class="w-full sm:w-auto px-8 py-4 bg-brand-terracota hover:bg-stone-900 text-white font-black rounded-2xl text-sm transition duration-300 shadow-xl shadow-brand-terracota/20 flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-arrow-down"></i> VER CARDÁPIO
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="#cardapio" class="touch-action inline-flex items-center gap-2.5 bg-ember hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-lg shadow-lg shadow-red-600/25 transition">
+                        <span>Explorar Cardápio</span>
+                        <i class="fa-solid fa-arrow-down text-xs"></i>
                     </a>
-                    <div class="flex items-center gap-3 px-4 py-3 bg-white rounded-2xl border border-stone-200 shadow-sm">
-                        <span class="text-amber-500 text-sm font-bold flex gap-1">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                        </span>
-                        <span class="text-xs font-semibold text-stone-700">4.9/5 (+800 pedidos)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Coluna de Imagem Recortada em Destaque (Direita) -->
-            <div class="lg:col-span-5 relative">
-                <div class="relative mx-auto max-w-[380px] lg:max-w-none">
-                    <!-- Fundo Geométrico Decorativo -->
-                    <div class="absolute -inset-4 bg-gradient-to-tr from-brand-mustard/20 to-brand-terracota/20 rounded-[2.5rem] transform rotate-3"></div>
-                    
-                    <!-- Foto em Destaque Clara e Nítida -->
-                    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white aspect-square">
-                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" 
-                             alt="Smash Burger Artesanal Suculento" 
-                             class="w-full h-full object-cover">
-                    </div>
-
-                    <!-- Badge Flutuante -->
-                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-stone-200 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-brand-surface flex items-center justify-center text-brand-terracota font-black text-xl">
-                            🔥
-                        </div>
-                        <div>
-                            <span class="block text-xs font-black text-stone-900 uppercase">Chapa a 250°C</span>
-                            <span class="block text-[11px] text-stone-500 font-medium">Crosta Maillard perfeita</span>
-                        </div>
-                    </div>
+                    <a href="#local" class="touch-action inline-flex items-center gap-2 bg-coal-card/90 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-lg transition">
+                        <i class="fa-solid fa-location-dot text-ember text-xs"></i>
+                        <span>Onde Estamos</span>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CARDÁPIO EM FORMATO LISTA HORIZONTAL (ESTILO APP GOURMET) -->
-    <section id="cardapio" class="py-20 px-4 bg-white border-t border-b border-stone-200">
-        <div class="max-w-4xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+    <!-- 3. MENU INTERATIVO (ABAS + GRID 2 COLUNAS MOBILE / 4 DESKTOP) -->
+    <section id="cardapio" class="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="mb-8 sm:mb-10">
+            <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white mb-6">
+                Menu
+            </h2>
+
+            <!-- Abas de Categoria -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
+                <button type="button" onclick="filtrarMenu('todos')" data-cat="todos" class="cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-bold bg-ember text-white transition cursor-pointer">
+                    Todos
+                </button>
+                <button type="button" onclick="filtrarMenu('burgers')" data-cat="burgers" class="cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-semibold bg-coal-card text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer">
+                    Burgers
+                </button>
+                <button type="button" onclick="filtrarMenu('combos')" data-cat="combos" class="cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-semibold bg-coal-card text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer">
+                    Combos
+                </button>
+                <button type="button" onclick="filtrarMenu('acompanhamentos')" data-cat="acompanhamentos" class="cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-semibold bg-coal-card text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer">
+                    Acompanhamentos
+                </button>
+                <button type="button" onclick="filtrarMenu('bebidas')" data-cat="bebidas" class="cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-semibold bg-coal-card text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer">
+                    Bebidas
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Produtos (2 col mobile / 4 col desktop) -->
+        <div id="menuGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Item 1 -->
+            <article data-category="burgers" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
                 <div>
-                    <span class="text-xs uppercase tracking-widest text-brand-terracota font-extrabold mb-1 block">Cardápio do Dia</span>
-                    <h2 class="text-3xl font-black text-stone-900">Nossas Criações</h2>
-                </div>
-                <p class="text-xs text-stone-500 mt-2 sm:mt-0">Toque no botão <b>+</b> para montar seu pedido</p>
-            </div>
-
-            <!-- Grade de Itens Horizontais -->
-            <div class="space-y-4">
-                
-                <!-- Item 1: Smash Duplo -->
-                <div class="bg-brand-base p-4 sm:p-5 rounded-2xl border border-stone-200/90 hover:border-brand-terracota/50 transition duration-200 flex items-center justify-between gap-4 group">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-stone-200">
-                            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&q=80" 
-                                 alt="Smash Duplo com Queijo" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <h3 class="font-extrabold text-stone-900 text-base sm:text-lg">Classic Double Smash</h3>
-                                <span class="text-[10px] bg-brand-mustard/20 text-brand-mustard font-black px-2 py-0.5 rounded-full uppercase">Top 1</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-stone-600 max-w-md line-clamp-2">2x carnes smash 80g na crostinha, double cheddar inglês, picles artesanal e maionese secreta da casa no brioche tostado.</p>
-                            <span class="block mt-2 font-black text-stone-900 text-base sm:text-lg">R$ 34,00</span>
-                        </div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 38,90</span>
+                        <span class="text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-ember/15 text-red-400">Top 1</span>
                     </div>
-                    <button onclick="adicionarAoPedido('Classic Double Smash', 34)" class="w-11 h-11 rounded-xl bg-stone-900 hover:bg-brand-terracota text-white flex items-center justify-center font-bold text-lg shrink-0 transition shadow-md active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/burger-hero.webp" alt="Bull Smash Clássico" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Bull Smash Clássico</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        2x 90g Angus, cheddar inglês, bacon crocante, picles e molho da casa.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Bull Smash Clássico', 38.90)" aria-label="Adicionar Bull Smash Clássico" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
                     </button>
                 </div>
+            </article>
 
-                <!-- Item 2: Bacon Trufado -->
-                <div class="bg-brand-base p-4 sm:p-5 rounded-2xl border border-stone-200/90 hover:border-brand-terracota/50 transition duration-200 flex items-center justify-between gap-4 group">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-stone-200">
-                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80" 
-                                 alt="Hambúrguer com Bacon e Queijo" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <h3 class="font-extrabold text-stone-900 text-base sm:text-lg">Truffled Bacon Crisp</h3>
-                            </div>
-                            <p class="text-xs sm:text-sm text-stone-600 max-w-md line-clamp-2">Hambúrguer alto 180g Angus, fatias crocantes de bacon artesanal defumado em lenha de macieira, creme de queijo trufado e cebola crispy.</p>
-                            <span class="block mt-2 font-black text-stone-900 text-base sm:text-lg">R$ 42,00</span>
-                        </div>
+            <!-- Item 2 -->
+            <article data-category="burgers" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 42,90</span>
+                        <span class="text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">Novo</span>
                     </div>
-                    <button onclick="adicionarAoPedido('Truffled Bacon Crisp', 42)" class="w-11 h-11 rounded-xl bg-stone-900 hover:bg-brand-terracota text-white flex items-center justify-center font-bold text-lg shrink-0 transition shadow-md active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/burger-black.webp" alt="Black Charcoal Angus" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Black Charcoal Angus</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Pão brioche negro, blend 180g, onion rings douradas e barbecue defumado.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Black Charcoal Angus', 42.90)" aria-label="Adicionar Black Charcoal Angus" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
                     </button>
                 </div>
+            </article>
 
-                <!-- Item 3: Batata Rústica -->
-                <div class="bg-brand-base p-4 sm:p-5 rounded-2xl border border-stone-200/90 hover:border-brand-terracota/50 transition duration-200 flex items-center justify-between gap-4 group">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border border-stone-200">
-                            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80" 
-                                 alt="Batatas Fritas Rústicas" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 mb-1">
-                                <h3 class="font-extrabold text-stone-900 text-base sm:text-lg">Fritas Rústicas com Páprica</h3>
-                            </div>
-                            <p class="text-xs sm:text-sm text-stone-600 max-w-md line-clamp-2">Batatas cortadas à mão, fritas duas vezes com casca, finalizadas com páprica defumada, alecrim fresco e maionese verde.</p>
-                            <span class="block mt-2 font-black text-stone-900 text-base sm:text-lg">R$ 20,00</span>
-                        </div>
+            <!-- Item 3 -->
+            <article data-category="burgers" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 36,90</span>
                     </div>
-                    <button onclick="adicionarAoPedido('Fritas Rústicas com Páprica', 20)" class="w-11 h-11 rounded-xl bg-stone-900 hover:bg-brand-terracota text-white flex items-center justify-center font-bold text-lg shrink-0 transition shadow-md active:scale-95">
-                        <i class="fa-solid fa-plus"></i>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/burger-smash.webp" alt="Double Cheddar Melt" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Double Cheddar Melt</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Duplo smash crocante, creme de cheddar maturado e cebola caramelizada.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Double Cheddar Melt', 36.90)" aria-label="Adicionar Double Cheddar Melt" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
                     </button>
                 </div>
+            </article>
 
-            </div>
+            <!-- Item 4 -->
+            <article data-category="burgers" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 39,90</span>
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/burger-bacon.webp" alt="Smoky Bacon Jalapeño" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Smoky Bacon</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Blend na brasa, tiras de bacon defumado, queijo prato e alface americana.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Smoky Bacon', 39.90)" aria-label="Adicionar Smoky Bacon" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Item 5 -->
+            <article data-category="combos" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 54,90</span>
+                        <span class="text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-fresh/15 text-lime-400">Combo</span>
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/burger-combo.webp" alt="Combo Bull Duplo + Fritas" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Combo Bull + Fritas</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Burger duplo bacon + fritas crinkle temperadas + molho especial + refri lata.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Combo Bull + Fritas', 54.90)" aria-label="Adicionar Combo Bull + Fritas" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Item 6 -->
+            <article data-category="acompanhamentos" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 26,90</span>
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/spotlight-fries.webp" alt="Batata na Chapa Cheddar & Bacon" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Batata na Chapa</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Fritas rústicas com creme de cheddar, bacon crocante, jalapeño e alecrim.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Batata na Chapa Cheddar & Bacon', 26.90)" aria-label="Adicionar Batata na Chapa" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Item 7 -->
+            <article data-category="acompanhamentos" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 19,90</span>
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5">
+                        <img src="Assets/imagens/side-fries.webp" alt="Fritas Rústicas com Páprica" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Fritas Páprica &amp; Alecrim</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Porção individual crocante com flor de sal, páprica defumada e aioli.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Fritas Páprica & Alecrim', 19.90)" aria-label="Adicionar Fritas Páprica" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Item 8 -->
+            <article data-category="bebidas" class="menu-card reveal-burger bg-coal-card border border-white/10 hover:border-ember/50 rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-display font-bold text-sm sm:text-base text-white">R$ 14,90</span>
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-coal mb-3.5 flex items-center justify-center border border-white/5">
+                        <div class="text-center px-3">
+                            <i class="fa-solid fa-glass-water text-4xl text-ember mb-2 block"></i>
+                            <span class="font-display font-bold text-xs uppercase tracking-widest text-zinc-400">Gelada 400ml</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug mb-1">Pink Lemonade da Casa</h3>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                        Limão siciliano espremido na hora com infusão de hibisco e hortelã.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                        <span class="card-qty font-bold text-white w-3 text-center">1</span>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                    </div>
+                    <button type="button" onclick="adicionarCardComQtd(this, 'Pink Lemonade da Casa', 14.90)" aria-label="Adicionar Pink Lemonade" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping text-[11px]"></i>
+                    </button>
+                </div>
+            </article>
         </div>
     </section>
 
-    <!-- NOSSA HISTÓRIA / ESTILO EDITORIAL POLAROID -->
-    <section id="origem" class="py-24 px-4 bg-brand-surface/60">
-        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <!-- Texto Simples e Direto -->
-            <div>
-                <span class="text-xs uppercase tracking-widest text-brand-terracota font-extrabold mb-2 block">Origem & Método</span>
-                <h2 class="text-3xl font-black text-stone-900 mb-6 leading-tight">
-                    Respeito pelo pão, obsessão pelo fogo.
+    <!-- 4. SEÇÃO SPOTLIGHT (ESTILO REFERÊNCIA: CHAPA + 2 SELOS VERMELHOS) -->
+    <section id="chapa" class="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-8 border-t border-white/10 ember-backdrop">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 reveal-burger">
+                <span class="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold block mb-2">Experimente também</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white leading-[1.05] mb-8">
+                    Nossas batatas na chapa &amp; <span class="text-ember">blends frescos.</span>
                 </h2>
-                <p class="text-stone-700 text-sm leading-relaxed mb-4">
-                    O <strong>Bull & Bun</strong> começou em uma pequena bancada na calçada com uma única missão: fazer o hambúrguer que nós mesmos tínhamos vontade de comer no fim de semana.
-                </p>
-                <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                    A gente não esconde ingredientes atrás de molho industrial. O brioche vem quentinho da padaria parceira do bairro toda manhã, e as carnes são moídas horas antes de ligar a chapa.
-                </p>
-                <div class="flex items-center gap-6">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-ember text-white flex items-center justify-center shrink-0 shadow-lg shadow-red-600/25">
+                            <i class="fa-solid fa-fire text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">180g Blend Angus</h3>
+                            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Carne fresca moída diariamente com crosta caramelizada na chapa de ferro.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-ember text-white flex items-center justify-center shrink-0 shadow-lg shadow-red-600/25">
+                            <i class="fa-solid fa-leaf text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-white">Ingredientes Frescos</h3>
+                            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Brioche artesanal assado no dia, queijos maturados e molhos da casa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#cardapio" onclick="filtrarMenu('acompanhamentos')" class="touch-action inline-flex items-center gap-2.5 bg-coal-card hover:bg-ember border border-white/15 hover:border-ember text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full transition">
+                    Ver Acompanhamentos
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <div class="lg:col-span-6 flex justify-center reveal-burger">
+                <div class="relative w-full max-w-[440px] aspect-square rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15">
+                    <img src="Assets/imagens/spotlight-fries.webp" alt="Skillet com batatas rústicas, cheddar e bacon" loading="lazy" decoding="async" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. AVALIAÇÕES DE CLIENTES -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal-burger">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-red-400 font-bold block mb-2">Quem Já Provou</span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white">Direto da chapa para a mesa.</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 text-xs text-zinc-300 bg-coal-card border border-white/10 px-4 py-2 rounded-lg self-start sm:self-auto">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span><strong class="text-white">4.9 / 5.0</strong> · Baseado em +420 pedidos</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="reveal-burger bg-coal-card border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <span class="block text-2xl font-black text-stone-900">100%</span>
-                        <span class="text-xs text-stone-500 font-bold uppercase">Carne Fresca</span>
+                        <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-zinc-200 leading-relaxed mb-6">
+                            “Melhor crosta de smash da Consolação. Pedi o Bull Smash Clássico e a Batata na Chapa pelo site — chegou em 25 minutos, crocante e bem mais em conta do que nos apps.”
+                        </p>
                     </div>
-                    <div class="border-l border-stone-300 pl-6">
-                        <span class="block text-2xl font-black text-stone-900">0%</span>
-                        <span class="text-xs text-stone-500 font-bold uppercase">Industrializados</span>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                        <div>
+                            <strong class="text-white block font-display">Rafael M.</strong>
+                            <span class="text-zinc-400">Jardins • Delivery Próprio</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-lime-400 bg-fresh/10 px-2.5 py-1 rounded-md">Pedido Verificado</span>
                     </div>
+                </article>
+
+                <article class="reveal-burger bg-coal-card border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-zinc-200 leading-relaxed mb-6">
+                            “O Black Charcoal Angus com onion rings é absurdo, ponto da carne perfeito e brioche bem selado. Costumo montar na sacola e retirar direto no balcão da Augusta sem pegar fila.”
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                        <div>
+                            <strong class="text-white block font-display">Camila T.</strong>
+                            <span class="text-zinc-400">Consolação • Retirada no Balcão</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-lime-400 bg-fresh/10 px-2.5 py-1 rounded-md">Pedido Verificado</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOCALIZAÇÃO & SALÃO -->
+    <section id="local" class="scroll-mt-24 py-14 sm:py-20 px-4 sm:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto bg-coal-card border border-white/10 rounded-3xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-burger">
+            <div class="lg:col-span-7">
+                <span class="text-xs uppercase tracking-[0.2em] text-red-400 font-bold block mb-2">Visite ou Retire no Balcão</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white leading-tight mb-4">
+                    Chapa acesa na <span class="text-ember">Rua Augusta.</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6 max-w-xl">
+                    Venha comer direto no nosso balcão industrial ou faça seu pedido pela sacola para retirar sem fila ou receber quentinho pelo delivery próprio.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-zinc-200 mb-7">
+                    <div class="flex items-start gap-3 bg-coal rounded-2xl p-4 border border-white/10">
+                        <i class="fa-solid fa-location-dot text-ember mt-0.5"></i>
+                        <div>
+                            <strong class="block text-white">Endereço</strong>
+                            <span class="text-xs text-zinc-400">Rua Augusta, 1420 • Consolação, São Paulo (200m do Metrô)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-coal rounded-2xl p-4 border border-white/10">
+                        <i class="fa-regular fa-clock text-ember mt-0.5"></i>
+                        <div>
+                            <strong class="block text-white">Horário da Chapa</strong>
+                            <span class="text-xs text-zinc-400">Ter–Qui: 18h às 23h · Sex–Dom: 18h às 00h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="mostrarToast('Rota no Google Maps aberta em uma implementação real da sua hamburgueria.')" class="touch-action inline-flex items-center gap-2 bg-ember hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition cursor-pointer">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        Abrir no Google Maps
+                    </button>
+                    <button type="button" onclick="mostrarToast('Rota no Waze aberta em uma implementação real da sua hamburgueria.')" class="touch-action inline-flex items-center gap-2 bg-coal hover:bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full transition cursor-pointer">
+                        <i class="fa-brands fa-waze text-ember"></i>
+                        Ir com Waze
+                    </button>
                 </div>
             </div>
 
-            <!-- Imagem Estilo Enquadramento de Galeria -->
-            <div class="bg-white p-3 rounded-3xl shadow-xl border border-stone-200 rotate-1 hover:rotate-0 transition duration-300">
-                <div class="rounded-2xl overflow-hidden h-72">
-                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" 
-                         alt="Cozinheiro preparando hambúrguer" 
-                         class="w-full h-full object-cover">
-                </div>
-                <div class="p-4 text-center">
-                    <p class="text-xs font-medium text-stone-600 italic">"Chapa estalando e ingredientes de verdade desde o primeiro dia."</p>
+            <div class="lg:col-span-5">
+                <div class="bg-coal rounded-2xl border border-white/10 p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <span class="font-display font-bold text-sm text-white">Área de Delivery Próprio</span>
+                        <span class="text-[10px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-full bg-fresh/15 text-lime-400">25–40 min</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Atendemos Consolação, Jardins, Higienópolis, Bela Vista, Pinheiros e Vila Mariana com entrega própria — sem taxas extras de aplicativo.
+                    </p>
+                    <div class="pt-2 flex items-center justify-between text-xs">
+                        <span class="text-zinc-400"><i class="fa-solid fa-bag-shopping text-ember mr-1.5"></i>Retirada expressa no balcão</span>
+                        <a href="#cardapio" class="font-bold text-ember hover:text-red-400 transition">Montar Pedido →</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- RETIRADA, LOCALIZAÇÃO E REDES -->
-    <section id="retirada" class="py-20 px-4 bg-white border-t border-stone-200">
-        <div class="max-w-4xl mx-auto text-center">
-            <span class="text-xs uppercase tracking-widest text-brand-terracota font-extrabold mb-1 block">Onde Comer</span>
-            <h2 class="text-3xl font-black text-stone-900 mb-8">Passe Aqui ou Peça em Casa</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                <!-- Card Endereço -->
-                <div class="bg-brand-base p-6 rounded-2xl border border-stone-200">
-                    <i class="fa-solid fa-location-dot text-brand-terracota text-xl mb-3"></i>
-                    <h4 class="font-bold text-stone-900 text-sm mb-1">Nosso Balcão</h4>
-                    <p class="text-xs text-stone-600 mb-4">Rua Augusta, 1020 - Centro Gastronômico</p>
-                    <a href="https://maps.google.com" target="_blank" class="text-xs font-bold text-brand-terracota hover:underline flex items-center gap-1">
-                        Abrir rota no Maps &rarr;
-                    </a>
-                </div>
-
-                <!-- Card Horário -->
-                <div class="bg-brand-base p-6 rounded-2xl border border-stone-200">
-                    <i class="fa-regular fa-clock text-brand-terracota text-xl mb-3"></i>
-                    <h4 class="font-bold text-stone-900 text-sm mb-1">Horário da Chapa</h4>
-                    <p class="text-xs text-stone-600 mb-1">Terça a Domingo</p>
-                    <p class="text-xs text-stone-600 font-semibold">18:00 às 23:45</p>
-                </div>
-
-                <!-- Card Instagram -->
-                <div class="bg-brand-base p-6 rounded-2xl border border-stone-200">
-                    <i class="fa-brands fa-instagram text-brand-terracota text-xl mb-3"></i>
-                    <h4 class="font-bold text-stone-900 text-sm mb-1">Siga no Instagram</h4>
-                    <p class="text-xs text-stone-600 mb-4">Veja os bastidores e novos lançamentos</p>
-                    <a href="https://instagram.com" target="_blank" class="text-xs font-bold text-brand-terracota hover:underline flex items-center gap-1">
-                        @bullandbun.burgers &rarr;
-                    </a>
-                </div>
+    <!-- 6. FOOTER -->
+    <footer class="border-t border-white/10 bg-[#0A0B0D] pt-10 pb-16 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+            <div>
+                <span class="font-display font-extrabold text-lg uppercase tracking-wide text-white">Bull <span class="text-ember">&amp;</span> Bun</span>
+                <p class="text-xs text-zinc-400 mt-1">Rua Augusta, 1420 • Consolação, São Paulo · Retirada no balcão ou Delivery próprio</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-zinc-300">
+                <span><i class="fa-regular fa-clock text-ember mr-1.5"></i>Ter–Dom: 18h às 23h30</span>
+                <button type="button" onclick="abrirModalSacola()" class="px-4 py-2 rounded-full bg-ember hover:bg-red-700 text-white font-bold transition cursor-pointer">
+                    Abrir Sacola
+                </button>
             </div>
         </div>
-    </section>
-
-    <!-- RODAPÉ CLEAN -->
-    <footer class="py-8 bg-stone-900 text-stone-400 text-xs text-center">
-        <p>© 2026 Bull & Bun Burgers. Feito artesanalmente.</p>
-        <p class="mt-3 text-center text-[10px] tracking-[0.2em] uppercase text-stone-400 font-medium">
-            Projeto Conceitual • Design e Desenvolvimento por <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="text-brand-terracota font-semibold hover:underline">Oppikofer • Studio Web</a>.
-        </p>
+        <div class="max-w-7xl mx-auto pt-6 text-[11px] text-zinc-500 flex flex-col sm:flex-row justify-between gap-2">
+            <span>© 2026 Bull &amp; Bun Craft Burgers. Todos os direitos reservados.</span>
+            <span>Pedido direto pelo WhatsApp sem taxas de aplicativo</span>
+        </div>
     </footer>
 
-    <!-- BARRA FIXA DE CARRINHO / PEDIDO DINÂMICO (DARK PILL FLUTUANTE) -->
-    <div id="carrinhoFlutuante" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-xl bg-stone-900/95 backdrop-blur-md text-white p-3 sm:p-3.5 rounded-2xl shadow-2xl z-40 transform translate-y-36 opacity-0 transition-all duration-300 border border-stone-700/80">
-        <div class="flex items-center justify-between gap-3">
-            <div onclick="abrirModalSacola()" class="flex items-center gap-3 cursor-pointer group flex-1">
-                <div class="w-10 h-10 rounded-xl bg-brand-terracota text-white flex items-center justify-center font-black text-sm shadow-md group-hover:scale-105 transition shrink-0">
-                    <span id="carrinhoQtd">0</span>
-                </div>
-                <div>
-                    <span class="block text-[11px] text-stone-400 uppercase font-semibold flex items-center gap-1">
-                        <span>Ver Sacola</span>
-                        <i class="fa-solid fa-chevron-up text-[9px] text-brand-mustard"></i>
-                    </span>
-                    <span id="carrinhoTotal" class="block text-base font-black text-white">R$ 0,00</span>
-                </div>
+    <!-- BARRA FLUTUANTE DA SACOLA (MOBILE + DESKTOP QUANDO HÁ ITENS) -->
+    <div id="floatingCartBar" class="fixed bottom-4 inset-x-4 z-40 max-w-xl mx-auto hidden transition-all duration-300">
+        <button type="button" onclick="abrirModalSacola()" class="touch-action w-full bg-ember hover:bg-red-700 text-white rounded-2xl px-5 py-3.5 shadow-2xl shadow-red-900/40 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3">
+                <span id="floatQtdBadge" class="w-7 h-7 rounded-full bg-coal text-white font-display font-extrabold text-xs flex items-center justify-center">0</span>
+                <span class="font-display font-bold text-sm">Ver Sacola do Pedido</span>
             </div>
-
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="esvaziarCarrinho()" class="text-[11px] text-stone-400 hover:text-white px-2 py-1.5 transition cursor-pointer">
-                    Limpar
-                </button>
-                <button onclick="abrirModalSacola()" class="bg-brand-terracota hover:bg-orange-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-md cursor-pointer active:scale-95">
-                    <span>Revisar Pedido</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </button>
-            </div>
-        </div>
+            <span id="floatTotal" class="font-display font-extrabold text-base">R$ 0,00</span>
+        </button>
     </div>
 
-    <!-- MODAL / DRAWER DA SACOLA INTELIGENTE (CHECKOUT DIRETO WHATSAPP) -->
-    <div id="modalSacola" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-950/70 backdrop-blur-sm transition-opacity p-0 sm:p-4">
-        <div class="bg-white w-full sm:max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-stone-200">
-            <!-- Topo do Modal -->
-            <div class="p-4 sm:p-5 border-b border-stone-200 bg-brand-base flex items-center justify-between shrink-0">
+    <!-- MODAL DA SACOLA / CHECKOUT WHATSAPP -->
+    <div id="modalSacola" onclick="if(event.target.id==='modalSacola') fecharModalSacola()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 flex items-center justify-center p-4">
+        <div style="background-color:#17191F;" class="border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                <div>
+                    <h3 class="font-display font-extrabold text-xl text-white">Sua Sacola</h3>
+                    <p class="text-[11px] text-zinc-400">Confira os itens e finalize direto no WhatsApp</p>
+                </div>
+                <button type="button" onclick="fecharModalSacola()" aria-label="Fechar sacola" class="w-9 h-9 rounded-full bg-coal hover:bg-ember text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <div id="sacolaLista" class="space-y-3 mb-5"></div>
+
+            <!-- Opções de Entrega e Pagamento -->
+            <div id="sacolaCheckoutBox" class="space-y-4 pt-3 border-t border-white/10">
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-zinc-400 block mb-2">Como deseja receber?</span>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <button type="button" onclick="selecionarTipo('Entrega')" id="tipo-Entrega" class="py-2.5 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer">Delivery</button>
+                        <button type="button" onclick="selecionarTipo('Retirada')" id="tipo-Retirada" class="py-2.5 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Retirar no Balcão</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-zinc-400 block mb-2">Forma de Pagamento</span>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <button type="button" onclick="selecionarPagamento('Pix')" id="pag-Pix" class="py-2 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer">Pix</button>
+                        <button type="button" onclick="selecionarPagamento('Cartão')" id="pag-Cartão" class="py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Cartão</button>
+                        <button type="button" onclick="selecionarPagamento('Dinheiro')" id="pag-Dinheiro" class="py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Dinheiro</button>
+                    </div>
+                </div>
+
+                <div id="enderecoBox">
+                    <input id="inputEndereco" type="text" placeholder="Rua, número e complemento para entrega" class="w-full px-4 py-2.5 rounded-xl bg-coal border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-ember">
+                </div>
+
+                <div class="flex items-center justify-between pt-2 text-sm">
+                    <span class="text-zinc-400 font-medium">Total do pedido</span>
+                    <span id="sacolaTotalModal" class="font-display font-black text-xl text-white">R$ 0,00</span>
+                </div>
+
                 <div class="flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl bg-brand-terracota text-white flex items-center justify-center font-black text-base shadow-sm">
-                        🛍️
-                    </span>
-                    <div>
-                        <h3 class="font-black text-stone-900 text-base leading-tight">Sua Sacola Bull & Bun</h3>
-                        <p class="text-[11px] text-stone-500 font-medium">Revise seus itens e finalize o pedido</p>
-                    </div>
+                    <button type="button" onclick="esvaziarCarrinho()" class="px-4 py-3.5 rounded-full bg-coal hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer">
+                        Limpar
+                    </button>
+                    <button type="button" onclick="enviarPedidoFinalWhatsApp()" class="flex-1 py-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Enviar Pedido no WhatsApp
+                    </button>
                 </div>
-                <button onclick="fecharModalSacola()" aria-label="Fechar" class="w-8 h-8 rounded-full bg-stone-200/80 hover:bg-stone-300 text-stone-700 flex items-center justify-center text-sm transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Conteúdo Rolável -->
-            <div data-lenis-prevent class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs text-stone-800 flex-1">
-                <!-- LISTA DE ITENS -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-extrabold uppercase tracking-wider text-[11px] text-stone-500">Itens Selecionados</span>
-                        <button onclick="esvaziarCarrinho()" class="text-[11px] text-stone-400 hover:text-red-500 transition cursor-pointer">
-                            <i class="fa-regular fa-trash-can mr-1"></i>Esvaziar
-                        </button>
-                    </div>
-                    <div id="listaItensSacola" class="space-y-2">
-                        <!-- Itens renderizados via JavaScript -->
-                    </div>
-                </div>
-
-                <!-- TIPO DE ATENDIMENTO: ENTREGA OU RETIRADA -->
-                <div class="border-t border-stone-200 pt-4">
-                    <span class="font-extrabold uppercase tracking-wider text-[11px] text-stone-500 block mb-2">Como deseja receber?</span>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="btnTipoEntrega" onclick="selecionarTipo('entrega')" class="p-3 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-                            <span class="text-base">🛵</span>
-                            <span class="text-xs">Entrega (Delivery)</span>
-                        </button>
-                        <button type="button" id="btnTipoRetirada" onclick="selecionarTipo('retirada')" class="p-3 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium flex flex-col items-center justify-center gap-1 transition cursor-pointer hover:border-stone-300">
-                            <span class="text-base">🛍️</span>
-                            <span class="text-xs">Retirar no Balcão</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CAMPOS DE ENDEREÇO (VISÍVEIS SE FOR ENTREGA) -->
-                <div id="camposEndereco" class="space-y-2">
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Rua e Número*</label>
-                        <input id="inputEnderecoRua" type="text" placeholder="Ex: Rua Augusta, 1020" class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Bairro*</label>
-                            <input id="inputEnderecoBairro" type="text" placeholder="Ex: Centro" class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-stone-700 mb-1">Complemento / Apto</label>
-                            <input id="inputEnderecoComp" type="text" placeholder="Ex: Apto 42" class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FORMA DE PAGAMENTO -->
-                <div class="border-t border-stone-200 pt-4">
-                    <span class="font-extrabold uppercase tracking-wider text-[11px] text-stone-500 block mb-2">Forma de Pagamento</span>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" id="btnPagPix" onclick="selecionarPagamento('PIX')" class="p-2.5 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold text-center text-xs transition cursor-pointer">
-                            ⚡ PIX
-                        </button>
-                        <button type="button" id="btnPagCartao" onclick="selecionarPagamento('Cartão')" class="p-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium text-center text-xs transition cursor-pointer hover:border-stone-300">
-                            💳 Cartão
-                        </button>
-                        <button type="button" id="btnPagDinheiro" onclick="selecionarPagamento('Dinheiro')" class="p-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium text-center text-xs transition cursor-pointer hover:border-stone-300">
-                            💵 Dinheiro
-                        </button>
-                    </div>
-                    <div id="campoTroco" class="hidden mt-2">
-                        <input id="inputTroco" type="text" placeholder="Precisa de troco para quanto? (Ex: R$ 50)" class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                    </div>
-                </div>
-
-                <!-- SEUS DADOS & OBSERVAÇÕES -->
-                <div class="border-t border-stone-200 pt-4 space-y-2">
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Seu Nome*</label>
-                        <input id="inputNomeCliente" type="text" placeholder="Como podemos te chamar?" class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Observações do Pedido (Opcional)</label>
-                        <input id="inputObservacoes" type="text" placeholder="Ex: 1 sem picles, carne ao ponto..." class="w-full bg-brand-base border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-brand-terracota">
-                    </div>
-                </div>
-
-                <!-- RESUMO DE VALORES -->
-                <div class="border-t border-stone-200 pt-3 bg-brand-surface/50 p-3.5 rounded-xl space-y-1 text-xs">
-                    <div class="flex justify-between text-stone-600">
-                        <span>Subtotal dos itens</span>
-                        <span id="resumoSubtotal" class="font-bold text-stone-900">R$ 0,00</span>
-                    </div>
-                    <div class="flex justify-between text-stone-600 text-[11px]">
-                        <span>Taxa de Entrega</span>
-                        <span id="resumoTaxa" class="text-stone-500 font-medium">A combinar no WhatsApp</span>
-                    </div>
-                    <div class="flex justify-between text-stone-900 font-black text-sm pt-2 border-t border-stone-200">
-                        <span>Total dos Itens</span>
-                        <span id="resumoTotal" class="text-brand-terracota">R$ 0,00</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Rodapé Fixo do Modal -->
-            <div class="p-4 bg-white border-t border-stone-200 flex flex-col gap-2 shrink-0">
-                <button onclick="enviarPedidoFinalWhatsApp()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-stone-950 font-black rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20 cursor-pointer">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>ENVIAR PEDIDO NO WHATSAPP</span>
-                </button>
-                <span class="text-[10px] text-stone-400 text-center flex items-center justify-center gap-1 font-medium">
-                    <i class="fa-solid fa-shield-halved text-emerald-600"></i> Pedido direto com a cozinha • Sem taxas extras
-                </span>
             </div>
         </div>
     </div>
 
-    <!-- TOAST DE NOTIFICAÇÃO RÁPIDA -->
-    <div id="toastAdicionado" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl border border-stone-700 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-        <span class="text-emerald-400 font-bold">✓</span>
-        <span id="toastTexto">Item adicionado!</span>
+    <!-- TOAST -->
+    <div id="toastBurger" class="fixed top-24 right-4 z-50 bg-coal-card border border-ember/50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
+        <span id="toastBurgerTexto"></span>
     </div>
 
-    <!-- SCRIPT DA SACOLA INTELIGENTE & PEDIDO DIRETO WHATSAPP -->
     <script>
-        // Estrutura da Sacola: { 'Nome': { nome, preco, qtd } }
-        let sacola = {};
-        let tipoAtendimento = 'entrega'; // 'entrega' ou 'retirada'
-        let formaPagamento = 'PIX';      // 'PIX', 'Cartão' ou 'Dinheiro'
-        const NUMERO_WHATSAPP = '5511999999999';
+        // 1. Crossfade + Zoom Dinâmico da Hero (3 imagens a cada 3s, sempre ativo)
+        (function initHeroCrossfade() {
+            const imgA = document.getElementById('heroBgA');
+            const imgB = document.getElementById('heroBgB');
+            if (!imgA || !imgB) return;
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const srcs = [
+                'Assets/imagens/burger-hero.webp',
+                'Assets/imagens/burger-black.webp',
+                'Assets/imagens/burger-combo.webp'
+            ];
+            srcs.forEach((s) => { const pre = new Image(); pre.src = s; });
+            let idx = 0;
+            let activeIsA = true;
+            if (!prefersReduced) imgA.style.transform = 'scale(1.04)';
+            setInterval(() => {
+                idx = (idx + 1) % srcs.length;
+                const incoming = activeIsA ? imgB : imgA;
+                const outgoing = activeIsA ? imgA : imgB;
+                incoming.src = srcs[idx];
+                incoming.classList.remove('opacity-0');
+                incoming.classList.add('opacity-100');
+                incoming.style.opacity = '1';
+                if (!prefersReduced) {
+                    incoming.style.transition = 'none';
+                    incoming.style.transform = 'scale(1)';
+                    requestAnimationFrame(() => {
+                        incoming.style.transition = 'opacity 0.9s ease, transform 3.2s ease-out';
+                        incoming.style.transform = 'scale(1.06)';
+                    });
+                }
+                outgoing.classList.remove('opacity-100');
+                outgoing.classList.add('opacity-0');
+                outgoing.style.transition = 'opacity 0.9s ease';
+                outgoing.style.opacity = '0';
+                activeIsA = !activeIsA;
+            }, 3000);
+        })();
 
-        function adicionarAoPedido(nome, preco) {
-            if (sacola[nome]) {
-                sacola[nome].qtd += 1;
+        // 2. Filtro de Abas do Menu
+        function filtrarMenu(cat) {
+            document.querySelectorAll('.cat-pill').forEach((btn) => {
+                const active = btn.getAttribute('data-cat') === cat;
+                btn.className = active
+                    ? 'cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-bold bg-ember text-white transition cursor-pointer'
+                    : 'cat-pill shrink-0 px-5 py-2 rounded-full text-xs font-semibold bg-coal-card text-zinc-300 hover:text-white border border-white/10 transition cursor-pointer';
+            });
+            document.querySelectorAll('.menu-card').forEach((card) => {
+                const match = cat === 'todos' || card.getAttribute('data-category') === cat;
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        // 3. Seletor de quantidade direto no card
+        function ajustarQtdCard(btn, delta) {
+            const qtyEl = btn.parentElement.querySelector('.card-qty');
+            let val = parseInt(qtyEl.innerText, 10) || 1;
+            val = Math.max(1, Math.min(9, val + delta));
+            qtyEl.innerText = val;
+        }
+
+        function adicionarCardComQtd(btn, nome, preco) {
+            const card = btn.closest('.menu-card');
+            const qtyEl = card.querySelector('.card-qty');
+            const qtd = parseInt(qtyEl.innerText, 10) || 1;
+            adicionarAoPedido(nome, preco, qtd);
+            qtyEl.innerText = '1';
+        }
+
+        // 4. Carrinho / Sacola Completa (com Entrega/Retirada + Pagamento + WhatsApp)
+        let carrinho = [];
+        let tipoEntrega = 'Entrega';
+        let formaPagamento = 'Pix';
+
+        function formatBRL(v) {
+            return `R$ ${v.toFixed(2).replace('.', ',')}`;
+        }
+
+        function adicionarAoPedido(nome, preco, qtd = 1) {
+            const existing = carrinho.find(i => i.nome === nome);
+            if (existing) {
+                existing.qtd += qtd;
             } else {
-                sacola[nome] = { nome, preco, qtd: 1 };
+                carrinho.push({ nome, preco, qtd });
             }
             atualizarVisualCarrinho();
-            mostrarToast(`${nome} adicionado!`);
+            mostrarToast(`${qtd}x ${nome} adicionado à sacola!`);
         }
 
         function alterarQtd(nome, delta) {
-            if (!sacola[nome]) return;
-            sacola[nome].qtd += delta;
-            if (sacola[nome].qtd <= 0) {
-                delete sacola[nome];
+            const item = carrinho.find(i => i.nome === nome);
+            if (!item) return;
+            item.qtd += delta;
+            if (item.qtd <= 0) {
+                carrinho = carrinho.filter(i => i.nome !== nome);
             }
             atualizarVisualCarrinho();
             renderizarItensSacola();
         }
 
         function removerItem(nome) {
-            if (sacola[nome]) {
-                delete sacola[nome];
-                atualizarVisualCarrinho();
-                renderizarItensSacola();
-            }
+            carrinho = carrinho.filter(i => i.nome !== nome);
+            atualizarVisualCarrinho();
+            renderizarItensSacola();
         }
 
         function esvaziarCarrinho() {
-            sacola = {};
+            carrinho = [];
             atualizarVisualCarrinho();
-            fecharModalSacola();
+            renderizarItensSacola();
         }
 
         function calcularTotal() {
-            return Object.values(sacola).reduce((acc, item) => acc + (item.preco * item.qtd), 0);
+            return carrinho.reduce((acc, i) => acc + i.preco * i.qtd, 0);
         }
 
         function calcularQtdTotal() {
-            return Object.values(sacola).reduce((acc, item) => acc + item.qtd, 0);
+            return carrinho.reduce((acc, i) => acc + i.qtd, 0);
         }
 
         function atualizarVisualCarrinho() {
-            const barra = document.getElementById('carrinhoFlutuante');
-            const qtdEl = document.getElementById('carrinhoQtd');
-            const totalEl = document.getElementById('carrinhoTotal');
-
-            const totalQtd = calcularQtdTotal();
-            const totalValor = calcularTotal();
-
-            if (totalQtd > 0) {
-                barra.classList.remove('translate-y-36', 'opacity-0');
-            } else {
-                barra.classList.add('translate-y-36', 'opacity-0');
-            }
-
-            if (qtdEl) qtdEl.innerText = totalQtd;
-            if (totalEl) totalEl.innerText = `R$ ${totalValor.toFixed(2).replace('.', ',')}`;
+            const total = calcularTotal();
+            const qtd = calcularQtdTotal();
+            document.getElementById('navTotal').innerText = formatBRL(total);
+            document.getElementById('navQtd').innerText = qtd === 1 ? '1 item' : `${qtd} itens`;
+            document.getElementById('floatQtdBadge').innerText = qtd;
+            document.getElementById('floatTotal').innerText = formatBRL(total);
+            document.getElementById('sacolaTotalModal').innerText = formatBRL(total);
+            document.getElementById('floatingCartBar').classList.toggle('hidden', qtd === 0);
         }
 
         function abrirModalSacola() {
-            if (calcularQtdTotal() === 0) {
-                mostrarToast('Sua sacola está vazia! Adicione um lanche.');
-                return;
-            }
             renderizarItensSacola();
-            const modal = document.getElementById('modalSacola');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            const m = document.getElementById('modalSacola');
+            m.classList.remove('hidden');
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
         }
 
         function fecharModalSacola() {
-            const modal = document.getElementById('modalSacola');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
+            const m = document.getElementById('modalSacola');
+            m.classList.add('opacity-0');
+            setTimeout(() => m.classList.add('hidden'), 200);
         }
 
         function renderizarItensSacola() {
-            const container = document.getElementById('listaItensSacola');
-            const itens = Object.values(sacola);
-
-            if (itens.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-6 text-stone-400">
-                        <p class="text-xs">Sua sacola está vazia.</p>
-                    </div>
-                `;
-                fecharModalSacola();
+            const lista = document.getElementById('sacolaLista');
+            const checkout = document.getElementById('sacolaCheckoutBox');
+            if (carrinho.length === 0) {
+                lista.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">Sua sacola está vazia. Escolha um burger no cardápio!</div>`;
+                checkout.classList.add('hidden');
                 return;
             }
-
-            container.innerHTML = itens.map(item => `
-                <div class="flex items-center justify-between bg-brand-base p-2.5 rounded-xl border border-stone-200">
-                    <div class="flex-1 pr-2">
-                        <h4 class="font-bold text-stone-900 text-xs">${item.nome}</h4>
-                        <span class="text-[11px] text-stone-500">R$ ${item.preco},00 un.</span>
+            checkout.classList.remove('hidden');
+            lista.innerHTML = carrinho.map((item) => `
+                <div class="flex items-center justify-between gap-3 bg-coal rounded-2xl p-3.5 border border-white/10">
+                    <div>
+                        <p class="font-display font-bold text-sm text-white">${item.nome}</p>
+                        <p class="text-[11px] text-zinc-400">${formatBRL(item.preco)} cada</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <div class="flex items-center bg-white rounded-lg border border-stone-200">
-                            <button onclick="alterarQtd('${item.nome}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-stone-900 font-bold transition">
-                                -
-                            </button>
-                            <span class="w-6 text-center font-bold text-stone-900 text-xs">${item.qtd}</span>
-                            <button onclick="alterarQtd('${item.nome}', 1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-stone-900 font-bold transition">
-                                +
-                            </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2 bg-coal-card rounded-full px-2.5 py-1 border border-white/10 text-xs">
+                            <button type="button" onclick="alterarQtd('${item.nome}', -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                            <span class="font-bold text-white">${item.qtd}</span>
+                            <button type="button" onclick="alterarQtd('${item.nome}', 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
                         </div>
-                        <span class="font-extrabold text-stone-900 text-xs w-16 text-right">R$ ${(item.preco * item.qtd).toFixed(2).replace('.', ',')}</span>
-                        <button onclick="removerItem('${item.nome}')" class="text-stone-400 hover:text-red-500 p-1 transition" title="Remover item">
-                            <i class="fa-regular fa-trash-can text-[11px]"></i>
+                        <button type="button" onclick="removerItem('${item.nome}')" aria-label="Remover item" class="text-zinc-500 hover:text-ember text-xs cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
                 </div>
             `).join('');
-
-            const total = calcularTotal();
-            const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
-            document.getElementById('resumoSubtotal').innerText = totalFormatado;
-            document.getElementById('resumoTotal').innerText = totalFormatado;
+            document.getElementById('sacolaTotalModal').innerText = formatBRL(calcularTotal());
         }
 
         function selecionarTipo(tipo) {
-            tipoAtendimento = tipo;
-            const btnEntrega = document.getElementById('btnTipoEntrega');
-            const btnRetirada = document.getElementById('btnTipoRetirada');
-            const camposEndereco = document.getElementById('camposEndereco');
-            const resumoTaxa = document.getElementById('resumoTaxa');
-
-            if (tipo === 'entrega') {
-                btnEntrega.className = "p-3 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer";
-                btnRetirada.className = "p-3 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium flex flex-col items-center justify-center gap-1 transition cursor-pointer hover:border-stone-300";
-                camposEndereco.classList.remove('hidden');
-                resumoTaxa.innerText = "A combinar no WhatsApp";
-            } else {
-                btnRetirada.className = "p-3 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold flex flex-col items-center justify-center gap-1 transition cursor-pointer";
-                btnEntrega.className = "p-3 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium flex flex-col items-center justify-center gap-1 transition cursor-pointer hover:border-stone-300";
-                camposEndereco.classList.add('hidden');
-                resumoTaxa.innerText = "Grátis (Retirada no Balcão)";
-            }
+            tipoEntrega = tipo;
+            ['Entrega', 'Retirada'].forEach((t) => {
+                const btn = document.getElementById(`tipo-${t}`);
+                btn.className = t === tipo
+                    ? 'py-2.5 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer'
+                    : 'py-2.5 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer';
+            });
+            document.getElementById('enderecoBox').classList.toggle('hidden', tipo === 'Retirada');
         }
 
         function selecionarPagamento(forma) {
             formaPagamento = forma;
-            const btnPix = document.getElementById('btnPagPix');
-            const btnCartao = document.getElementById('btnPagCartao');
-            const btnDinheiro = document.getElementById('btnPagDinheiro');
-            const campoTroco = document.getElementById('campoTroco');
-
-            [btnPix, btnCartao, btnDinheiro].forEach(b => {
-                b.className = "p-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-600 font-medium text-center text-xs transition cursor-pointer hover:border-stone-300";
+            ['Pix', 'Cartão', 'Dinheiro'].forEach((f) => {
+                const btn = document.getElementById(`pag-${f}`);
+                btn.className = f === forma
+                    ? 'py-2 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer'
+                    : 'py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer';
             });
-
-            if (forma === 'PIX') {
-                btnPix.className = "p-2.5 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold text-center text-xs transition cursor-pointer";
-                campoTroco.classList.add('hidden');
-            } else if (forma === 'Cartão') {
-                btnCartao.className = "p-2.5 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold text-center text-xs transition cursor-pointer";
-                campoTroco.classList.add('hidden');
-            } else if (forma === 'Dinheiro') {
-                btnDinheiro.className = "p-2.5 rounded-xl border-2 border-brand-terracota bg-brand-terracota/5 text-stone-900 font-bold text-center text-xs transition cursor-pointer";
-                campoTroco.classList.remove('hidden');
-            }
-        }
-
-        function mostrarToast(mensagem) {
-            const toast = document.getElementById('toastAdicionado');
-            const texto = document.getElementById('toastTexto');
-            if (texto) texto.innerText = mensagem;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 1800);
         }
 
         function enviarPedidoFinalWhatsApp() {
-            const itens = Object.values(sacola);
-            if (itens.length === 0) {
-                alert('Sua sacola está vazia.');
+            if (carrinho.length === 0) return;
+            const endereco = (document.getElementById('inputEndereco')?.value || '').trim();
+            if (tipoEntrega === 'Entrega' && !endereco) {
+                mostrarToast('Informe o endereço para entrega!');
+                document.getElementById('inputEndereco').focus();
                 return;
             }
-
-            const nome = document.getElementById('inputNomeCliente').value.trim() || 'Cliente';
-            const obs = document.getElementById('inputObservacoes').value.trim();
-
-            let dadosEntrega = '';
-            if (tipoAtendimento === 'entrega') {
-                const rua = document.getElementById('inputEnderecoRua').value.trim();
-                const bairro = document.getElementById('inputEnderecoBairro').value.trim();
-                const comp = document.getElementById('inputEnderecoComp').value.trim();
-
-                if (!rua || !bairro) {
-                    alert('Por favor, informe a Rua e o Bairro para a entrega!');
-                    document.getElementById('inputEnderecoRua').focus();
-                    return;
-                }
-                dadosEntrega = `📦 *Tipo:* 🛵 Entrega em Domicílio\n📍 *Endereço:* ${rua} - ${bairro}${comp ? ` (${comp})` : ''}`;
-            } else {
-                dadosEntrega = `📦 *Tipo:* 🛍️ Retirada no Balcão (Balcão Bull & Bun)`;
-            }
-
-            let infoPagamento = formaPagamento;
-            if (formaPagamento === 'Dinheiro') {
-                const troco = document.getElementById('inputTroco').value.trim();
-                infoPagamento += troco ? ` (Troco para ${troco})` : ' (Não precisa de troco)';
-            }
-
-            let resumoItens = '';
-            itens.forEach(item => {
-                resumoItens += `• ${item.qtd}x ${item.nome} (R$ ${(item.preco * item.qtd).toFixed(2).replace('.', ',')})\n`;
-            });
-
-            const total = calcularTotal();
-            const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
-
-            let textoFinal = 
-`🍔 *NOVO PEDIDO • BULL & BUN BURGERS* 🍔
-━━━━━━━━━━━━━━━━━━━━━━
-👤 *Cliente:* ${nome}
-${dadosEntrega}
-💳 *Pagamento:* ${infoPagamento}
-━━━━━━━━━━━━━━━━━━━━━━
-🛒 *ITENS DO PEDIDO:*
-${resumoItens.trim()}` + (obs ? `\n📝 *Observações:* ${obs}` : '') + `
-━━━━━━━━━━━━━━━━━━━━━━
-💰 *TOTAL DOS ITENS:* ${totalFormatado}
-━━━━━━━━━━━━━━━━━━━━━━
-👉 _Olá! Acabei de montar meu pedido pelo cardápio do site. Poderiam me confirmar o recebimento e o tempo estimado?_`;
-
-            const linkZap = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(textoFinal)}`;
-            window.open(linkZap, '_blank');
+            const itensTxt = carrinho.map(i => `• ${i.qtd}x ${i.nome} (${formatBRL(i.preco * i.qtd)})`).join('%0A');
+            const msg = `Olá, Bull %26 Bun! Quero fazer um pedido:%0A${itensTxt}%0A%0A*Total:* ${encodeURIComponent(formatBRL(calcularTotal()))}%0A*Recebimento:* ${encodeURIComponent(tipoEntrega)}${tipoEntrega === 'Entrega' ? `%0A*Endereço:* ${encodeURIComponent(endereco)}` : ''}%0A*Pagamento:* ${encodeURIComponent(formaPagamento)}`;
+            window.open(`https://wa.me/5511999990000?text=${msg}`, '_blank', 'noopener');
         }
-    </script>
 
-    <!-- Lenis + GSAP ScrollTrigger -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script>
-        (function initHamburgueriaMotion() {
+        let toastTimer = null;
+        function mostrarToast(mensagem) {
+            const t = document.getElementById('toastBurger');
+            document.getElementById('toastBurgerTexto').innerText = mensagem;
+            t.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+            t.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+                t.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // 5. Scroll Reveal + Rolagem Suave em Âncoras
+        (function initMotion() {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let lenis = null;
-
-            if (!prefersReduced && typeof Lenis !== 'undefined') {
-                lenis = new Lenis({
-                    duration: 1.05,
-                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    smoothWheel: true
-                });
-                function raf(time) {
-                    lenis.raf(time);
-                    requestAnimationFrame(raf);
-                }
-                requestAnimationFrame(raf);
-                if (typeof ScrollTrigger !== 'undefined') {
-                    lenis.on('scroll', ScrollTrigger.update);
-                }
-
-                document.querySelectorAll('a[href^="#"]').forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        const href = link.getAttribute('href');
-                        if (!href || href === '#') return;
-                        const target = document.querySelector(href);
-                        if (target) {
-                            e.preventDefault();
-                            lenis.scrollTo(target, { offset: -72 });
+            const items = document.querySelectorAll('.reveal-burger');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            io.unobserve(entry.target);
                         }
                     });
-                });
+                }, { threshold: 0.1 });
+                items.forEach(el => io.observe(el));
+            } else {
+                items.forEach(el => el.classList.add('is-visible'));
             }
 
-            if (!prefersReduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-
-                gsap.from('section:first-of-type h1, section:first-of-type p', {
-                    y: 22,
-                    opacity: 0,
-                    duration: 0.75,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity'
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', (e) => {
+                    const href = anchor.getAttribute('href');
+                    if (!href || href === '#') return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+                    if (prefersReduced) { window.scrollTo(0, targetY); return; }
+                    const startY = window.scrollY;
+                    const diff = targetY - startY;
+                    const duration = Math.min(820, Math.max(400, Math.abs(diff) * 0.45));
+                    let startTime = null;
+                    function step(ts) {
+                        if (!startTime) startTime = ts;
+                        const p = Math.min(1, (ts - startTime) / duration);
+                        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                        window.scrollTo(0, startY + diff * ease);
+                        if (p < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
                 });
-
-                document.querySelectorAll('#cardapio .grid > div, #acompanhamentos .grid > div, footer .grid > div').forEach((card, idx) => {
-                    gsap.from(card, {
-                        y: 24,
-                        opacity: 0,
-                        duration: 0.65,
-                        delay: (idx % 3) * 0.06,
-                        ease: 'power2.out',
-                        clearProps: 'transform,opacity',
-                        scrollTrigger: {
-                            trigger: card,
-                            start: 'top 93%',
-                            once: true
-                        }
-                    });
-                });
-            }
+            });
         })();
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') fecharModalSacola();
+        });
     </script>
-    <script src="https://oppikoferstudioweb.vercel.app/Assets/demo-bar.js" data-modelo="Cardápio Digital (Bull &amp; Bun)" data-mensagem="Olá, equipe da Oppikofer Studio Web! Estava vendo o modelo Bull &amp; Bun e quero um cardápio digital com pedidos direto no WhatsApp." defer></script>
+    <script src="https://oppikoferstudioweb.vercel.app/Assets/demo-bar.js" data-modelo="Hamburgueria Bull & Bun" data-mensagem="Olá, equipe da Oppikofer Studio Web! Estava vendo o modelo Bull & Bun e quero um cardápio digital interativo com sacola para o WhatsApp no meu negócio." defer></script>
 </body>
 </html>
