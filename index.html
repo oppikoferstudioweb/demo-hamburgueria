@@ -40,8 +40,17 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <style>
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: auto; }
         body { background-color: #0E1013; color: #F4F4F5; }
+        #toastBurger { max-width: calc(100vw - 2rem); }
+        .min-w-0 { min-width: 0; }
+        .menu-card .card-qty-btn {
+            min-width: 26px;
+            min-height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
         ::-webkit-scrollbar { width: 7px; }
         ::-webkit-scrollbar-track { background: #0E1013; }
         ::-webkit-scrollbar-thumb { background: #272A34; border-radius: 9999px; }
@@ -238,10 +247,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Bull Smash Clássico', 38.90)" aria-label="Adicionar Bull Smash Clássico" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -265,10 +274,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Black Charcoal Angus', 42.90)" aria-label="Adicionar Black Charcoal Angus" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -291,10 +300,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Double Cheddar Melt', 36.90)" aria-label="Adicionar Double Cheddar Melt" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -317,10 +326,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Smoky Bacon', 39.90)" aria-label="Adicionar Smoky Bacon" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -344,10 +353,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Combo Bull + Fritas', 54.90)" aria-label="Adicionar Combo Bull + Fritas" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -370,10 +379,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Batata na Chapa Cheddar & Bacon', 26.90)" aria-label="Adicionar Batata na Chapa" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -396,10 +405,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Fritas Páprica & Alecrim', 19.90)" aria-label="Adicionar Fritas Páprica" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -425,10 +434,10 @@
                     </p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                    <div class="flex items-center gap-2 bg-coal rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                        <button type="button" onclick="ajustarQtdCard(this, -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                    <div class="flex items-center gap-1.5 bg-coal rounded-full px-2 py-0.5 border border-white/10 text-xs">
+                        <button type="button" onclick="ajustarQtdCard(this, -1)" aria-label="Diminuir quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">-</button>
                         <span class="card-qty font-bold text-white w-3 text-center">1</span>
-                        <button type="button" onclick="ajustarQtdCard(this, 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                        <button type="button" onclick="ajustarQtdCard(this, 1)" aria-label="Aumentar quantidade" class="card-qty-btn text-zinc-400 hover:text-white font-bold cursor-pointer">+</button>
                     </div>
                     <button type="button" onclick="adicionarCardComQtd(this, 'Pink Lemonade da Casa', 14.90)" aria-label="Adicionar Pink Lemonade" class="touch-action h-8 px-3.5 rounded-full bg-fresh hover:bg-lime-500 text-coal font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-cart-shopping text-[11px]"></i>
@@ -569,7 +578,7 @@
                         <i class="fa-regular fa-clock text-ember mt-0.5"></i>
                         <div>
                             <strong class="block text-white">Horário da Chapa</strong>
-                            <span class="text-xs text-zinc-400">Ter–Qui: 18h às 23h · Sex–Dom: 18h às 00h</span>
+                            <span class="text-xs text-zinc-400">Ter–Dom: 18h às 23h30</span>
                         </div>
                     </div>
                 </div>
@@ -664,13 +673,25 @@
                     <span class="text-[11px] uppercase tracking-wider font-bold text-zinc-400 block mb-2">Forma de Pagamento</span>
                     <div class="grid grid-cols-3 gap-2 text-xs">
                         <button type="button" onclick="selecionarPagamento('Pix')" id="pag-Pix" class="py-2 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer">Pix</button>
-                        <button type="button" onclick="selecionarPagamento('Cartão')" id="pag-Cartão" class="py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Cartão</button>
+                        <button type="button" onclick="selecionarPagamento('Cartão')" id="pag-Cartao" class="py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Cartão</button>
                         <button type="button" onclick="selecionarPagamento('Dinheiro')" id="pag-Dinheiro" class="py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer">Dinheiro</button>
                     </div>
                 </div>
 
+                <div id="trocoBox" class="hidden">
+                    <input id="inputTroco" type="text" placeholder="Precisa de troco para quanto? (ex: R$ 100)" class="w-full px-4 py-2.5 rounded-xl bg-coal border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-ember">
+                </div>
+
+                <div>
+                    <input id="inputNomeCliente" type="text" placeholder="Seu nome (opcional)" class="w-full px-4 py-2.5 rounded-xl bg-coal border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-ember">
+                </div>
+
                 <div id="enderecoBox">
                     <input id="inputEndereco" type="text" placeholder="Rua, número e complemento para entrega" class="w-full px-4 py-2.5 rounded-xl bg-coal border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-ember">
+                </div>
+
+                <div>
+                    <input id="inputObsPedido" type="text" placeholder="Observações (ex: ponto da carne, tirar picles...)" class="w-full px-4 py-2.5 rounded-xl bg-coal border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-ember">
                 </div>
 
                 <div class="flex items-center justify-between pt-2 text-sm">
@@ -703,6 +724,7 @@
             const imgB = document.getElementById('heroBgB');
             if (!imgA || !imgB) return;
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
             const srcs = [
                 'Assets/imagens/burger-hero.webp',
                 'Assets/imagens/burger-black.webp',
@@ -711,7 +733,7 @@
             srcs.forEach((s) => { const pre = new Image(); pre.src = s; });
             let idx = 0;
             let activeIsA = true;
-            if (!prefersReduced) imgA.style.transform = 'scale(1.04)';
+            imgA.style.transform = 'scale(1.04)';
             setInterval(() => {
                 idx = (idx + 1) % srcs.length;
                 const incoming = activeIsA ? imgB : imgA;
@@ -720,14 +742,12 @@
                 incoming.classList.remove('opacity-0');
                 incoming.classList.add('opacity-100');
                 incoming.style.opacity = '1';
-                if (!prefersReduced) {
-                    incoming.style.transition = 'none';
-                    incoming.style.transform = 'scale(1)';
-                    requestAnimationFrame(() => {
-                        incoming.style.transition = 'opacity 0.9s ease, transform 3.2s ease-out';
-                        incoming.style.transform = 'scale(1.06)';
-                    });
-                }
+                incoming.style.transition = 'none';
+                incoming.style.transform = 'scale(1)';
+                requestAnimationFrame(() => {
+                    incoming.style.transition = 'opacity 0.9s ease, transform 3.2s ease-out';
+                    incoming.style.transform = 'scale(1.06)';
+                });
                 outgoing.classList.remove('opacity-100');
                 outgoing.classList.add('opacity-0');
                 outgoing.style.transition = 'opacity 0.9s ease';
@@ -770,9 +790,19 @@
         let carrinho = [];
         let tipoEntrega = 'Entrega';
         let formaPagamento = 'Pix';
+        let modalSacolaTimer = null;
 
         function formatBRL(v) {
             return `R$ ${v.toFixed(2).replace('.', ',')}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function adicionarAoPedido(nome, preco, qtd = 1) {
@@ -786,19 +816,19 @@
             mostrarToast(`${qtd}x ${nome} adicionado à sacola!`);
         }
 
-        function alterarQtd(nome, delta) {
-            const item = carrinho.find(i => i.nome === nome);
+        function alterarQtd(idx, delta) {
+            const item = carrinho[idx];
             if (!item) return;
             item.qtd += delta;
             if (item.qtd <= 0) {
-                carrinho = carrinho.filter(i => i.nome !== nome);
+                carrinho.splice(idx, 1);
             }
             atualizarVisualCarrinho();
             renderizarItensSacola();
         }
 
-        function removerItem(nome) {
-            carrinho = carrinho.filter(i => i.nome !== nome);
+        function removerItem(idx) {
+            carrinho.splice(idx, 1);
             atualizarVisualCarrinho();
             renderizarItensSacola();
         }
@@ -831,14 +861,19 @@
         function abrirModalSacola() {
             renderizarItensSacola();
             const m = document.getElementById('modalSacola');
+            clearTimeout(modalSacolaTimer);
             m.classList.remove('hidden');
-            setTimeout(() => m.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => m.classList.remove('opacity-0'));
         }
 
         function fecharModalSacola() {
             const m = document.getElementById('modalSacola');
+            if (!m || m.classList.contains('hidden')) return;
+            clearTimeout(modalSacolaTimer);
             m.classList.add('opacity-0');
-            setTimeout(() => m.classList.add('hidden'), 200);
+            document.body.style.overflow = '';
+            modalSacolaTimer = setTimeout(() => m.classList.add('hidden'), 200);
         }
 
         function renderizarItensSacola() {
@@ -850,19 +885,19 @@
                 return;
             }
             checkout.classList.remove('hidden');
-            lista.innerHTML = carrinho.map((item) => `
+            lista.innerHTML = carrinho.map((item, idx) => `
                 <div class="flex items-center justify-between gap-3 bg-coal rounded-2xl p-3.5 border border-white/10">
-                    <div>
-                        <p class="font-display font-bold text-sm text-white">${item.nome}</p>
+                    <div class="min-w-0">
+                        <p class="font-display font-bold text-sm text-white">${escapeHtml(item.nome)}</p>
                         <p class="text-[11px] text-zinc-400">${formatBRL(item.preco)} cada</p>
                     </div>
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2.5 shrink-0">
                         <div class="flex items-center gap-2 bg-coal-card rounded-full px-2.5 py-1 border border-white/10 text-xs">
-                            <button type="button" onclick="alterarQtd('${item.nome}', -1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
+                            <button type="button" onclick="alterarQtd(${idx}, -1)" aria-label="Diminuir quantidade" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">-</button>
                             <span class="font-bold text-white">${item.qtd}</span>
-                            <button type="button" onclick="alterarQtd('${item.nome}', 1)" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
+                            <button type="button" onclick="alterarQtd(${idx}, 1)" aria-label="Aumentar quantidade" class="text-zinc-400 hover:text-white font-bold px-1 cursor-pointer">+</button>
                         </div>
-                        <button type="button" onclick="removerItem('${item.nome}')" aria-label="Remover item" class="text-zinc-500 hover:text-ember text-xs cursor-pointer">
+                        <button type="button" onclick="removerItem(${idx})" aria-label="Remover item" class="text-zinc-500 hover:text-ember text-xs cursor-pointer">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -884,12 +919,16 @@
 
         function selecionarPagamento(forma) {
             formaPagamento = forma;
-            ['Pix', 'Cartão', 'Dinheiro'].forEach((f) => {
-                const btn = document.getElementById(`pag-${f}`);
-                btn.className = f === forma
+            const mapaIds = { 'Pix': 'pag-Pix', 'Cartão': 'pag-Cartao', 'Dinheiro': 'pag-Dinheiro' };
+            Object.entries(mapaIds).forEach(([nomeForma, idBtn]) => {
+                const btn = document.getElementById(idBtn);
+                if (!btn) return;
+                btn.className = nomeForma === forma
                     ? 'py-2 rounded-xl font-bold bg-ember text-white border border-ember transition cursor-pointer'
                     : 'py-2 rounded-xl font-semibold bg-coal text-zinc-300 border border-white/10 transition cursor-pointer';
             });
+            const trocoBox = document.getElementById('trocoBox');
+            if (trocoBox) trocoBox.classList.toggle('hidden', forma !== 'Dinheiro');
         }
 
         function enviarPedidoFinalWhatsApp() {
@@ -900,9 +939,26 @@
                 document.getElementById('inputEndereco').focus();
                 return;
             }
-            const itensTxt = carrinho.map(i => `• ${i.qtd}x ${i.nome} (${formatBRL(i.preco * i.qtd)})`).join('%0A');
-            const msg = `Olá, Bull %26 Bun! Quero fazer um pedido:%0A${itensTxt}%0A%0A*Total:* ${encodeURIComponent(formatBRL(calcularTotal()))}%0A*Recebimento:* ${encodeURIComponent(tipoEntrega)}${tipoEntrega === 'Entrega' ? `%0A*Endereço:* ${encodeURIComponent(endereco)}` : ''}%0A*Pagamento:* ${encodeURIComponent(formaPagamento)}`;
-            window.open(`https://wa.me/5511999990000?text=${msg}`, '_blank', 'noopener');
+            const nomeCliente = (document.getElementById('inputNomeCliente')?.value || '').trim();
+            const obs = (document.getElementById('inputObsPedido')?.value || '').trim();
+            const troco = (document.getElementById('inputTroco')?.value || '').trim();
+
+            const itensLinhas = carrinho.map(i => `• ${i.qtd}x ${i.nome} (${formatBRL(i.preco * i.qtd)})`).join('\n');
+            const msg = [
+                'Olá, Bull & Bun! Quero fazer um pedido:',
+                itensLinhas,
+                '',
+                `*Total:* ${formatBRL(calcularTotal())}`,
+                nomeCliente ? `*Cliente:* ${nomeCliente}` : '',
+                `*Recebimento:* ${tipoEntrega}`,
+                tipoEntrega === 'Entrega' ? `*Endereço:* ${endereco}` : '',
+                `*Pagamento:* ${formaPagamento}${formaPagamento === 'Dinheiro' && troco ? ` (Troco para ${troco})` : ''}`,
+                obs ? `*Observações:* ${obs}` : ''
+            ].filter((linha, i) => linha !== '' || i === 2).join('\n');
+
+            const waUrl = `https://wa.me/5511999990000?text=${encodeURIComponent(msg)}`;
+            const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (!win) window.location.href = waUrl;
         }
 
         let toastTimer = null;
